@@ -32,3 +32,21 @@ def cadastrar_personagem(personagem: dict):
         "mensagem": "Personagem cadastrado com sucesso!",
         "personagem": personagem
     }
+
+@router.put("/{personagem_id}")
+def atualizar_personagem(personagem_id: int, novos_dados: dict):
+
+    for indice, personagem in enumerate(personagens):
+
+        if personagem["id"] == personagem_id:
+
+            novos_dados["id"] = personagem_id
+
+            personagens[indice] = novos_dados
+
+            return {
+                "mensagem": "Personagem atualizado com sucesso!",
+                "personagem": novos_dados
+            }
+
+    return {"mensagem": "Personagem não encontrado!"}
