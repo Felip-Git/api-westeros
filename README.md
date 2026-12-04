@@ -1,12 +1,26 @@
-\<!-- BANNER -->
 
-\<p align="center">   \<img src="[https://capsule-render.vercel.app/api?type=waving&color=0:0D47A1,50:1565C0,100:42A5F5&height=180&section=header&text=API%20Westeros&fontSize=42&fontColor=FFFFFF&fontAlignY=38](https://capsule-render.vercel.app/api?type=waving\&color=0:0D47A1,50:1565C0,100:42A5F5\&height=180\&section=header\&text=API%20Westeros\&fontSize=42\&fontColor=FFFFFF\&fontAlignY=38)" width="100%" /> \</p>
+<!-- ================================================== -->
+<!-- BANNER SUPERIOR -->
+<!-- ================================================== -->
 
-\<h1 align="center">Sistema de Gerenciamento de Westeros\</h1>
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D47A1,50:1565C0,100:42A5F5&height=180&section=header&text=API%20Westeros&fontSize=42&fontColor=FFFFFF&fontAlignY=38" width="100%" />
+</p>
 
-\<p align="center">   API REST para gerenciamento de personagens e casas de Westeros,   com persistência de dados, validações e documentação interativa. \</p>
+<h1 align="center">Sistema de Gerenciamento de Westeros</h1>
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Python-0D47A1?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-0D47A1?style=for-the-badge\&logo=python\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/FastAPI-1565C0?style=for-the-badge&logo=fastapi&logoColor=white](https://img.shields.io/badge/FastAPI-1565C0?style=for-the-badge\&logo=fastapi\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/SQLModel-1976D2?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/SQLModel-1976D2?style=for-the-badge\&logo=python\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge\&logo=sqlite\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Pytest-2176D2?style=for-the-badge&logo=pytest&logoColor=white](https://img.shields.io/badge/Pytest-2176D2?style=for-the-badge\&logo=pytest\&logoColor=white)" /> \</p>
+<p align="center">
+  API REST para gerenciamento de personagens e casas de Westeros,
+  com persistência de dados, validações e documentação interativa.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-0D47A1?style=for-the-badge&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/FastAPI-1565C0?style=for-the-badge&logo=fastapi&logoColor=white" />
+  <img src="https://img.shields.io/badge/SQLModel-1976D2?style=for-the-badge&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" />
+  <img src="https://img.shields.io/badge/Pytest-2176D2?style=for-the-badge&logo=pytest&logoColor=white" />
+</p>
 
 ---
 
@@ -24,68 +38,62 @@ Desenvolver uma API para centralizar o gerenciamento de personagens e casas de W
 
 ## ⚙️ Funcionalidades
 
-### Gerenciamento de personagens
+### 🧙 Gerenciamento de personagens
 
 - Cadastro de personagens.
-- Consulta de um personagem específico.
-- Listagem de personagens cadastrados.
-- Atualização dos dados de personagens.
-- Exclusão de personagens.
+- Consulta individual e listagem de personagens.
+- Atualização e exclusão de registros.
 - Associação de personagens às respectivas casas.
 
-### Gerenciamento de casas
+### 🏰 Gerenciamento de casas
 
 - Cadastro de casas.
-- Consulta de casas específicas.
-- Listagem de casas cadastradas.
+- Consulta individual e listagem de casas.
 - Exclusão de casas.
 - Validação para impedir a exclusão de casas que possuem personagens vinculados.
+- Prevenção de cadastros duplicados.
 
-### Validação e organização dos dados
+### 🛡️ Validação e organização dos dados
 
 - Validação de campos obrigatórios com Pydantic.
 - Verificação de idade e identificadores.
 - Validação da existência da casa informada no cadastro de personagens.
 - Tratamento de erros com códigos de resposta HTTP.
-- Prevenção de cadastros duplicados de casas.
 
-### Relacionamento e banco de dados
+### 🗄️ Banco de dados e relacionamentos
 
 - Relacionamento de um para muitos entre casas e personagens.
 - Persistência de dados utilizando SQLite.
 - Criação automática das tabelas durante a inicialização.
-- Integração com SQLModel para operações no banco de dados.
 
-### Paginação e testes
+### 📄 Paginação e documentação
 
 - Paginação da listagem de personagens com `offset` e `limit`.
-- Limitação da quantidade de registros por consulta.
-- Testes automatizados com Pytest.
-- Utilização de banco de dados em memória para isolamento dos testes.
-
-### Documentação
-
+- Limitação de até 100 registros por consulta.
 - Documentação automática com Swagger UI.
 - Documentação alternativa com ReDoc.
-- Exemplos de requisições e respostas.
-- Organização dos endpoints por entidades.
+
+### 🧪 Testes automatizados
+
+- Testes de operações CRUD.
+- Verificação das validações e respostas da API.
+- Utilização de banco de dados em memória para isolamento dos testes.
 
 ---
 
 ## 🧰 Tecnologias utilizadas
 
-| Tecnologia   | Aplicação no projeto                       |
-| ------------ | ------------------------------------------ |
-| Python       | Linguagem principal                        |
-| FastAPI      | Desenvolvimento da API REST                |
-| SQLModel     | Modelagem e interação com o banco de dados |
-| SQLite       | Banco de dados relacional                  |
-| Pydantic     | Validação e estruturação dos dados         |
-| SQLAlchemy   | Camada de persistência e consultas         |
-| Pytest       | Testes automatizados                       |
-| HTTPX        | Cliente HTTP utilizado nos testes          |
-| Uvicorn      | Servidor de execução da aplicação          |
-| Git e GitHub | Versionamento do projeto                   |
+| Tecnologia | Aplicação no projeto |
+|:---|:---|
+| Python | Linguagem principal |
+| FastAPI | Desenvolvimento da API REST |
+| SQLModel | Modelagem e interação com o banco de dados |
+| SQLite | Banco de dados relacional |
+| Pydantic | Validação e estruturação dos dados |
+| Pytest | Testes automatizados |
+| HTTPX | Cliente HTTP utilizado nos testes |
+| Uvicorn | Servidor de execução da aplicação |
+| Git e GitHub | Versionamento do projeto |
 
 ---
 
@@ -178,12 +186,12 @@ http://127.0.0.1:8000
 
 ## 📖 Documentação da API
 
-A aplicação utiliza os recursos de documentação automática do FastAPI, permitindo visualizar os endpoints, consultar os parâmetros e executar requisições diretamente pelo navegador.
+A aplicação utiliza os recursos de documentação automática do FastAPI, permitindo visualizar os endpoints, consultar parâmetros e executar requisições diretamente pelo navegador.
 
-| Documentação | Endereço                      |
-| ------------ | ----------------------------- |
-| Swagger UI   | `http://127.0.0.1:8000/docs`  |
-| ReDoc        | `http://127.0.0.1:8000/redoc` |
+| Documentação | Endereço |
+|:---|:---|
+| Swagger UI | `http://127.0.0.1:8000/docs` |
+| ReDoc | `http://127.0.0.1:8000/redoc` |
 
 ---
 
@@ -191,22 +199,22 @@ A aplicação utiliza os recursos de documentação automática do FastAPI, perm
 
 ### Personagens
 
-| Método | Endpoint                       | Descrição            |
-| ------ | ------------------------------ | -------------------- |
-| POST   | `/personagens/`                | Cadastrar personagem |
-| GET    | `/personagens/`                | Listar personagens   |
-| GET    | `/personagens/{personagem_id}` | Consultar personagem |
-| PUT    | `/personagens/{personagem_id}` | Atualizar personagem |
-| DELETE | `/personagens/{personagem_id}` | Excluir personagem   |
+| Método | Endpoint | Descrição |
+|:---:|:---|:---|
+| POST | `/personagens/` | Cadastrar personagem |
+| GET | `/personagens/` | Listar personagens |
+| GET | `/personagens/{personagem_id}` | Consultar personagem |
+| PUT | `/personagens/{personagem_id}` | Atualizar personagem |
+| DELETE | `/personagens/{personagem_id}` | Excluir personagem |
 
 ### Casas
 
-| Método | Endpoint           | Descrição      |
-| ------ | ------------------ | -------------- |
-| POST   | `/casas/`          | Cadastrar casa |
-| GET    | `/casas/`          | Listar casas   |
-| GET    | `/casas/{casa_id}` | Consultar casa |
-| DELETE | `/casas/{casa_id}` | Excluir casa   |
+| Método | Endpoint | Descrição |
+|:---:|:---|:---|
+| POST | `/casas/` | Cadastrar casa |
+| GET | `/casas/` | Listar casas |
+| GET | `/casas/{casa_id}` | Consultar casa |
+| DELETE | `/casas/{casa_id}` | Excluir casa |
 
 ---
 
@@ -244,12 +252,10 @@ O campo `casa_id` deve corresponder ao identificador de uma casa previamente cad
 
 **GET** `/personagens/`
 
-A listagem permite controlar a quantidade de registros retornados por meio de dois parâmetros:
-
-| Parâmetro | Descrição                                 | Padrão |
-| --------- | ----------------------------------------- | ------ |
-| `offset`  | Quantidade de registros ignorados         | 0      |
-| `limit`   | Quantidade máxima de registros retornados | 10     |
+| Parâmetro | Descrição | Padrão |
+|:---|:---|:---:|
+| `offset` | Quantidade de registros ignorados | 0 |
+| `limit` | Quantidade máxima de registros retornados | 10 |
 
 Exemplo:
 
@@ -265,7 +271,7 @@ O sistema permite consultas de até 100 personagens por requisição.
 
 O projeto possui testes automatizados desenvolvidos com Pytest, utilizando um banco de dados SQLite em memória para garantir o isolamento das operações durante a execução dos testes.
 
-Para executar os testes:
+Para executar:
 
 ```bash
 pytest -v
@@ -273,9 +279,9 @@ pytest -v
 
 **Resultado obtido durante o desenvolvimento:**
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Testes-15%20passed-0D47A1?style=for-the-badge&logo=pytest&logoColor=white](https://img.shields.io/badge/Testes-15%20passed-0D47A1?style=for-the-badge\&logo=pytest\&logoColor=white)" />
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Testes-15%20passed-0D47A1?style=for-the-badge&logo=pytest&logoColor=white" />
+</p>
 
 Os testes contemplam operações de cadastro, consulta, atualização, exclusão, validações, paginação e relacionamento entre personagens e casas.
 
@@ -285,17 +291,17 @@ Os testes contemplam operações de cadastro, consulta, atualização, exclusão
 
 O sistema possui duas entidades principais:
 
-**Casa**
+### Casa
 
 Armazena as informações das casas de Westeros, incluindo nome, lema e região.
 
-**Personagem**
+### Personagem
 
 Armazena os dados dos personagens, como nome, título, idade e situação (vivo ou não), além da referência à casa à qual pertence.
 
 ### Relacionamento entre entidades
 
-O relacionamento implementado é de um para muitos (1\:N):
+O relacionamento implementado é de um para muitos (1:N):
 
 - Uma casa pode possuir vários personagens.
 - Cada personagem está associado a uma única casa.
@@ -305,7 +311,7 @@ O relacionamento implementado é de um para muitos (1\:N):
 
 ## 📊 Aprendizados e aplicações práticas
 
-O desenvolvimento deste projeto permitiu aplicar conceitos importantes de desenvolvimento de software e engenharia de dados:
+O desenvolvimento deste projeto permitiu aplicar conceitos importantes de desenvolvimento de software:
 
 - Desenvolvimento de APIs REST com FastAPI.
 - Organização de projetos Python em módulos.
@@ -322,29 +328,44 @@ O desenvolvimento deste projeto permitiu aplicar conceitos importantes de desenv
 
 ## 🔮 Possíveis evoluções
 
-O projeto pode evoluir com a implementação de autenticação, filtros de pesquisa, atualização parcial de registros, novos relacionamentos entre entidades e ampliação da cobertura de testes.
+O projeto pode evoluir com a implementação de:
+
+- Autenticação e controle de acesso.
+- Filtros de pesquisa de personagens e casas.
+- Atualização parcial de registros.
+- Novos relacionamentos entre entidades.
+- Ampliação da cobertura de testes.
+- Integração com outras fontes de dados.
 
 ---
 
 ## 👨‍💻 Desenvolvedor
 
-**Felipe Martins**
+<p align="center">
+  <strong>Felipe Martins</strong>
+</p>
 
-Estudante de Análise e Desenvolvimento de Sistemas no IFSul, com interesse em desenvolvimento de sistemas, análise de dados e automação de processos.
+<p align="center">
+  Estudante de Análise e Desenvolvimento de Sistemas no IFSul, com interesse em desenvolvimento de sistemas, análise de dados e automação de processos.
+</p>
 
-\<p align="left">
-&#x20; \<a href="[https://www.linkedin.com/in/felipe-martins-b62714237/](https://www.linkedin.com/in/felipe-martins-b62714237/)">
-&#x20;   \<img src="[https://img.shields.io/badge/LinkedIn-0D47A1?style=for-the-badge&logo=linkedin&logoColor=white](https://img.shields.io/badge/LinkedIn-0D47A1?style=for-the-badge\&logo=linkedin\&logoColor=white)" />
-&#x20; \</a>
-&#x20; \<a href="[https://github.com/Felip-Git](https://github.com/Felip-Git)">
-&#x20;   \<img src="[https://img.shields.io/badge/GitHub-1565C0?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-1565C0?style=for-the-badge\&logo=github\&logoColor=white)" />
-&#x20; \</a>
-\</p>
+<p align="center">
+  <a href="https://www.linkedin.com/in/felipe-martins-b62714237/">
+    <img src="https://img.shields.io/badge/LinkedIn-0D47A1?style=for-the-badge&logo=linkedin&logoColor=white" />
+  </a>
+  <a href="https://github.com/Felip-Git">
+    <img src="https://img.shields.io/badge/GitHub-1565C0?style=for-the-badge&logo=github&logoColor=white" />
+  </a>
+</p>
 
-\<p align="center">
-&#x20; Desenvolvido com Python, organização e foco em soluções tecnológicas. 🐉
-\</p>
+<p align="center">
+  Desenvolvido com Python, organização e foco em soluções tecnológicas. 🐉
+</p>
 
-\<p align="center">
-&#x20; \<img src="[https://capsule-render.vercel.app/api?type=waving&color=0:42A5F5,50:1565C0,100:0D47A1&height=100&section=footer](https://capsule-render.vercel.app/api?type=waving\&color=0:42A5F5,50:1565C0,100:0D47A1\&height=100\&section=footer)" width="100%" />
-\</p>
+<!-- ================================================== -->
+<!-- BANNER INFERIOR -->
+<!-- ================================================== -->
+
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:42A5F5,50:1565C0,100:0D47A1&height=100&section=footer" width="100%" />
+</p>
