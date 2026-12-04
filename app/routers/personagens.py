@@ -1,78 +1,143 @@
-from fastapi import APIRouter, Body
+
+from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlmodel import Session, select
+from sqlalchemy.orm import selectinload
+
+from app.database.database import obter_sessao
+from app.models.personagem import Personagem
+from app.models.casa import Casa
+from app.schemas.personagem import PersonagemCreate, PersonagemResponse
+
 
 router = APIRouter(
     prefix="/personagens",
     tags=["Personagens"]
 )
 
-personagens = []
 
-
-@router.get("/")
-def listar_personagens():
-    return personagens
-
-
-@router.get("/{personagem_id}")
-def buscar_personagem(personagem_id: int):
-
-    for personagem in personagens:
-        if personagem["id"] == personagem_id:
-            return personagem
-
-    return {"mensagem": "Personagem não encontrado!"}
-
-@router.post("/")
+@router.post("/", response_model=PersonagemResponse)
 def cadastrar_personagem(
-    personagem: dict = Body(
-        example={
-            "nome": "Arya Stark",
-            "casa": "Stark",
-            "titulo": "Ninguém",
-            "idade": 18,
-            "vivo": True
-        }
-    )
+    dados: PersonagemCreate,
+    sessao: Session = Depends(obter_sessao)
 ):
-    personagem["id"] = len(personagens) + 1
+    casa = sessao.get(Casa, dados.casa_id)
 
-    personagens.append(personagem)
+    if not casa:
+        raise HTTPException(
+            status_code=404,
+            detail="Casa não encontrada!"
+        )
 
-    return {
-        "mensagem": "Personagem cadastrado com sucesso!",
-        "personagem": personagem
-    }
+    novo_personagem = Personagem(**dados.model_dump())
 
-@router.put("/{personagem_id}")
-def atualizar_personagem(personagem_id: int, novos_dados: dict):
+    sessao.add(novo_personagem)
+    sessao.commit()
 
-    for indice, personagem in enumerate(personagens):
+    personagem = sessao.exec(
+        select(Personagem)
+        .where(Personagem.id == novo_personagem.id)
+        .options(selectinload(Personagem.casa))
+    ).first()
 
-        if personagem["id"] == personagem_id:
+    return personagem
 
-            novos_dados["id"] = personagem_id
 
-            personagens[indice] = novos_dados
 
-            return {
-                "mensagem": "Personagem atualizado com sucesso!",
-                "personagem": novos_dados
-            }
+@router.get("/", response_model=list[PersonagemResponse])
+def listar_personagens(
+    offset: int = Query(default=0, ge=0),
+    limit: int = Query(default=10, ge=1, le=100),
+    sessao: Session = Depends(obter_sessao)
+):
+    consulta = (
+        select(Personagem)
+        .options(selectinload(Personagem.casa))
+        .offset(offset)
+        .limit(limit)
+    )
 
-    return {"mensagem": "Personagem não encontrado!"}
+    return sessao.exec(consulta).all()
+
+
+
+@router.get("/{personagem_id}", response_model=PersonagemResponse)
+def buscar_personagem(
+    personagem_id: int,
+    sessao: Session = Depends(obter_sessao)
+):
+    consulta = (
+        select(Personagem)
+        .where(Personagem.id == personagem_id)
+        .options(selectinload(Personagem.casa))
+    )
+
+    personagem = sessao.exec(consulta).first()
+
+    if not personagem:
+        raise HTTPException(
+            status_code=404,
+            detail="Personagem não encontrado!"
+        )
+
+    return personagem
+
+
+@router.put("/{personagem_id}", response_model=PersonagemResponse)
+def atualizar_personagem(
+    personagem_id: int,
+    novos_dados: PersonagemCreate,
+    sessao: Session = Depends(obter_sessao)
+):
+    personagem = sessao.get(Personagem, personagem_id)
+
+    if not personagem:
+        raise HTTPException(
+            status_code=404,
+            detail="Personagem não encontrado!"
+        )
+
+    casa = sessao.get(Casa, novos_dados.casa_id)
+
+    if not casa:
+        raise HTTPException(
+            status_code=404,
+            detail="Casa não encontrada!"
+        )
+
+    dados = novos_dados.model_dump()
+
+    for campo, valor in dados.items():
+        setattr(personagem, campo, valor)
+
+    sessao.add(personagem)
+    sessao.commit()
+
+    consulta = (
+        select(Personagem)
+        .where(Personagem.id == personagem_id)
+        .options(selectinload(Personagem.casa))
+    )
+
+    return sessao.exec(consulta).first()
+
 
 @router.delete("/{personagem_id}")
-def excluir_personagem(personagem_id: int):
+def excluir_personagem(
+    personagem_id: int,
+    sessao: Session = Depends(obter_sessao)
+):
+    personagem = sessao.get(Personagem, personagem_id)
 
-    for indice, personagem in enumerate(personagens):
+    if not personagem:
+        raise HTTPException(
+            status_code=404,
+            detail="Personagem não encontrado!"
+        )
 
-        if personagem["id"] == personagem_id:
+    sessao.delete(personagem)
+    sessao.commit()
 
-            personagem_removido = personagens.pop(indice)
-
-            return {
-                "mensagem": "Personagem removido com sucesso!",
-                "personagem": personagem_removido
-            }
-
-    return {"mensagem": "Personagem não encontrado!"}
+    return {
+        "mensagem": "Personagem removido com sucesso!",
+        "personagem_id": personagem_id
+    }
