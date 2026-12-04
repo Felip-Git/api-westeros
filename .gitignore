@@ -1,3 +1,4 @@
+
 # Ambiente virtual
 venv/
 .venv/
@@ -11,16 +12,16 @@ __pycache__/
 .coverage
 htmlcov/
 
-# Variáveis de ambiente
+# VariÃ¡veis de ambiente
 .env
 .env.*
 
-# Banco de dados local
+# Banco de dados
 *.db
 *.sqlite
 *.sqlite3
 
-# Configurações do VS Code
+# ConfiguraÃ§Ãµes do VS Code
 .vscode/
 
 # Sistema operacional
